@@ -532,7 +532,7 @@ accompanist-inset = { group = "com.google.accompanist", name = "accompanist-inse
 
 # Zipline
 zipline = { group = "io.github.shabinder", name = "zipline", version.ref = "zipline-runtime" }
-zipline-loader = { group = "io.github.shabinder", name = "zipline-loader", version.ref = "zipline" }
+zipline-loader = { group = "io.github.shabinder", name = "zipline-loader", version.ref = "zipline-runtime" }
 zipline-gradlePlugin = { group = "io.github.shabinder", name = "zipline-gradle-plugin", version.ref = "zipline" }
 zipline-profiler = { group = "io.github.shabinder", name = "zipline-profiler", version.ref = "zipline" }
 
