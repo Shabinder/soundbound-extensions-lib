@@ -58,7 +58,9 @@ fun <S : MatchProps, T : MatchProps> rankMatches(matchFor: T, allMatches: Collec
     // When all candidates carry one identical version signature that the query lacks, judge them as
     // if that marker were absent, so the user still gets the closest one instead of nothing.
     val signatures = allMatches.map { RecordingMatch.versionSignature(it.title) }.toSet()
-    if (signatures.size != 1 || signatures.single() == RecordingMatch.versionSignature(matchFor.title)) return emptyList()
+    val shared = signatures.singleOrNull() ?: return emptyList()
+    if (shared == RecordingMatch.versionSignature(matchFor.title)) return emptyList()
+    if ((shared.first intersect RecordingMatch.NEVER_FALLBACK_MARKERS).isNotEmpty()) return emptyList()
     return allMatches.mapNotNull { match ->
         // Text only: an ISRC on a relabelled title proves nothing about which cut it is.
         val v = verdict(match, RecordingMatch.stripVersionWords(match.title), trustIsrc = false)

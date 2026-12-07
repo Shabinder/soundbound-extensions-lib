@@ -99,7 +99,7 @@ object RecordingMatch {
         "extended" to Regex("""\bextended\b"""), // SoulSync
         "restrung" to Regex("""\brestrung\b"""), // string re-arrangement ("Faded (Restrung)")
         "vip" to Regex("""\bvip\b"""),
-        "instrumental" to Regex("""\binst(?:rumental)?\b"""),
+        "instrumental" to Regex("""\b(?:instr?(?:umentals?)?|bgm|background music|backing track|minus (?:one|1)|(?:no|without) vocals?|vocal ?less|off ?vocals?|type beat|beat version|music box|kalimba|ringtone|8 ?bit|chiptune)\b"""),
         "karaoke" to Regex("""\bkaraoke\b"""),
         "piano" to Regex("""\bpiano\b"""),
         "demo" to Regex("""\b(?:demo|rough cut)\b"""),
@@ -119,6 +119,11 @@ object RecordingMatch {
         "alternate" to Regex("""\b(?:alternate|alternative)\b"""),
         // From lib #70 (C-02): commentary uploads are never the recording.
         "reaction" to Regex("""\b(?:reaction|reacts?|reacting|review)\b"""),
+    )
+    /** Markers that fundamentally alter or remove the vocal recording and must never be stripped by SAME_LABEL_FALLBACK. */
+    internal val NEVER_FALLBACK_MARKERS: Set<String> = setOf(
+        "instrumental", "karaoke", "a-cappella", "reaction", "cover",
+        "alternate-speed", "reverb", "spatial", "bass-boosted", "piano", "remix", "dub",
     )
     private val VERSION_WORD = Regex("""\bversion\b""")
     private val VER_ABBREV = Regex("""\bver\b""")

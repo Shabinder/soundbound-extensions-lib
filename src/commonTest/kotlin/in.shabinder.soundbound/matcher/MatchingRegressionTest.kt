@@ -142,6 +142,15 @@ class MatchingRegressionTest {
         assertTrue(rankMatches(wanted, listOf(P("A Song", "Artist", 230, isrc = "USABC2600001"))).isEmpty())
         val live = P("Pasoori (Live)", "Ali Sethi", 224)
         assertEquals(MatchReason.SAME_LABEL_FALLBACK, rankMatches(P("Pasoori", "Ali Sethi", 224), listOf(live)).single().second.reason)
+        // Non-vocal / altered cuts must NEVER slip through SAME_LABEL_FALLBACK even when they are the only candidate.
+        for (bad in listOf(
+            "Faded (Instrumental)", "Faded (Instrumentals)", "Faded BGM", "Faded (Karaoke Version)",
+            "Faded (Off Vocal)", "Faded (Minus One)", "Faded (No Vocals)", "Faded (Type Beat)",
+            "Faded (Music Box)", "Faded (8-Bit)", "Faded (Slowed + Reverb)", "Faded (Remix)",
+            "Faded (Piano Version)", "Faded (Reaction)", "Faded (Cover)",
+        )) {
+            assertTrue(rankMatches(P("Faded", "Alan Walker", 213), listOf(P(bad, "Alan Walker", 213))).isEmpty(), "rankMatches must reject $bad")
+        }
     }
 
     @Test fun romanisedVariantsMatchAcrossScripts() {
